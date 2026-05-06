@@ -1,0 +1,73 @@
+'use client';
+
+import Reveal from './Reveal';
+
+export default function CTA() {
+  return (
+    <section id="contact" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl border border-rule bg-canvas px-8 py-16 sm:px-14 sm:py-20">
+            {/* Soft accent glow */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand/15 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent/12 blur-3xl"
+            />
+
+            <div className="relative grid items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-deep">
+                  Let's build
+                </p>
+                <h2 className="mt-3 text-[36px] font-semibold leading-[1.05] tracking-tightest text-ink sm:text-[52px]">
+                  Ready to build something{' '}
+                  <span className="bg-gradient-to-r from-brand-deep via-brand to-accent bg-clip-text text-transparent">
+                    powerful?
+                  </span>
+                </h2>
+                <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-gray-600">
+                  Tell us what you're trying to ship. We'll come back within
+                  one business day with a clear path forward.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
+                <a
+                  href="mailto:hello@cornerstone.tech"
+                  className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[14px] font-medium text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-deep"
+                >
+                  Contact Us
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    className="transition-transform group-hover:translate-x-0.5"
+                  >
+                    <path
+                      d="M2 7h10M8 3l4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-6 py-3.5 text-[14px] font-medium text-ink transition-colors hover:border-ink/30"
+                >
+                  See work
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

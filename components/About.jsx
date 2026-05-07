@@ -2,66 +2,103 @@
 
 import Reveal from './Reveal';
 import SectionEyebrow from './SectionEyebrow';
-
-const pillars = [
-  {
-    title: 'Reliability',
-    desc: 'We ship systems we would happily own at 3am. Boring tech, predictable behaviour, honest tradeoffs.',
-  },
-  {
-    title: 'Structure',
-    desc: 'Clear contracts, layered architecture, and documentation that survives the next refactor.',
-  },
-  {
-    title: 'Scalability',
-    desc: 'Built for the load you have today and the one you will have in two years — without rewrites.',
-  },
-];
+import { useLang } from '@/lib/i18n';
 
 export default function About() {
+  const { t } = useLang();
+
+  const pillars = [
+    {
+      title: t('Reliability', 'Betrouwbaarheid'),
+      desc: t(
+        'We ship systems we would happily own at 3am. Boring tech, predictable behaviour, honest tradeoffs.',
+        "We leveren systemen die we zelf graag zouden bezitten om 3 uur 's nachts. Saaie tech, voorspelbaar gedrag, eerlijke afwegingen."
+      ),
+    },
+    {
+      title: t('Structure', 'Structuur'),
+      desc: t(
+        'Clear contracts, layered architecture, and documentation that survives the next refactor.',
+        'Heldere contracten, gelaagde architectuur, en documentatie die de volgende refactor overleeft.'
+      ),
+    },
+    {
+      title: t('Scalability', 'Schaalbaarheid'),
+      desc: t(
+        'Built for the load you have today and the one you will have in two years — without rewrites.',
+        'Gebouwd voor de load van vandaag én die van over twee jaar — zonder herontwerp.'
+      ),
+    },
+  ];
+
   return (
     <section id="about" className="relative py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
         {/* LEFT — story + founder card */}
         <div className="lg:col-span-6">
           <Reveal>
-            <SectionEyebrow>About</SectionEyebrow>
-            <h2 className="mt-3 text-[34px] font-semibold leading-[1.08] tracking-tightest text-ink sm:text-[44px]">
-              Engineering rigor,{' '}
-              <span className="bg-gradient-to-r from-brand-deep to-accent bg-clip-text text-transparent">
-                applied to software.
-              </span>
-            </h2>
+            <div className="text-center sm:text-left">
+              <div className="inline-flex">
+                <SectionEyebrow>{t('About', 'Over ons')}</SectionEyebrow>
+              </div>
+              <h2 className="mt-3 text-[34px] font-semibold leading-[1.08] tracking-tightest text-ink sm:text-[44px]">
+                {t('Engineering rigor,', 'Engineering-discipline,')}{' '}
+                <span className="bg-gradient-to-r from-brand-deep to-accent bg-clip-text text-transparent">
+                  {t('applied to software.', 'toegepast op software.')}
+                </span>
+              </h2>
+            </div>
 
             <p className="mt-6 text-[16px] leading-relaxed text-gray-600">
-              I'm <span className="font-medium text-ink">Giorgio Simson</span>,
-              founder of Cornerstone Tech — a software studio based in Delft
-              that helps businesses grow with modern websites, web applications,
-              and smart automations.
+              {t(
+                <>
+                  I'm <span className="font-medium text-ink">Giorgio Simson</span>,
+                  founder of Cornerstone Tech — a software studio based in Delft
+                  that helps businesses grow with modern websites, web applications,
+                  and smart automations.
+                </>,
+                <>
+                  Ik ben <span className="font-medium text-ink">Giorgio Simson</span>,
+                  oprichter van Cornerstone Tech — een softwarestudio in Delft die
+                  bedrijven helpt groeien met moderne websites, webapps en slimme
+                  automatiseringen.
+                </>
+              )}
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-gray-600">
-              My passion is building digital solutions that look polished and
-              actually deliver results. From professional company sites and
-              custom dashboards to automations for email, WhatsApp, and
-              customer workflows — I focus on systems that are efficient,
-              scalable, and easy to live with.
+              {t(
+                'My passion is building digital solutions that look polished and actually deliver results. From professional company sites and custom dashboards to automations for email, WhatsApp, and customer workflows — I focus on systems that are efficient, scalable, and easy to live with.',
+                'Mijn passie is digitale oplossingen bouwen die er strak uitzien én resultaat opleveren. Van professionele bedrijfssites en custom dashboards tot automatiseringen voor email, WhatsApp en klantflows — ik focus op systemen die efficiënt, schaalbaar en prettig in gebruik zijn.'
+              )}
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-gray-600">
-              My background is in{' '}
-              <span className="font-medium text-ink">
-                Aeronautical Engineering
-              </span>
-              , with hands-on experience on satellite systems and software
-              integration as part of the{' '}
-              <span className="font-medium text-ink">InhollandSat-1</span>{' '}
-              project. That technical foundation shapes how I work:
-              structured, strong fundamentals first, attention to detail
-              throughout.
+              {t(
+                <>
+                  My background is in{' '}
+                  <span className="font-medium text-ink">Aeronautical Engineering</span>,
+                  with hands-on experience on satellite systems and software
+                  integration as part of the{' '}
+                  <span className="font-medium text-ink">InhollandSat-1</span>{' '}
+                  project. That technical foundation shapes how I work:
+                  structured, strong fundamentals first, attention to detail
+                  throughout.
+                </>,
+                <>
+                  Mijn achtergrond is{' '}
+                  <span className="font-medium text-ink">Aeronautical Engineering</span>,
+                  met hands-on ervaring aan satellietsystemen en software-integratie
+                  binnen het{' '}
+                  <span className="font-medium text-ink">InhollandSat-1</span>{' '}
+                  project. Die technische basis bepaalt hoe ik werk: gestructureerd,
+                  eerst sterke fundamenten, oog voor detail door het hele traject heen.
+                </>
+              )}
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-gray-600">
-              At Cornerstone Tech, it's about trust, quality, and a strong
-              foundation. We build digital solutions that work today and are
-              ready for tomorrow.
+              {t(
+                "At Cornerstone Tech, it's about trust, quality, and a strong foundation. We build digital solutions that work today and are ready for tomorrow.",
+                'Bij Cornerstone Tech draait het om vertrouwen, kwaliteit en een sterke basis. We bouwen digitale oplossingen die vandaag werken én klaar zijn voor morgen.'
+              )}
             </p>
           </Reveal>
 
@@ -103,6 +140,7 @@ export default function About() {
  * Founder card — name, role, location, background pills
  * ──────────────────────────────────────────────────────────────── */
 function FounderCard() {
+  const { t } = useLang();
   return (
     <div className="mt-8 overflow-hidden rounded-2xl border border-rule bg-white shadow-soft">
       {/* Top: avatar + name */}
@@ -118,7 +156,7 @@ function FounderCard() {
             Giorgio Simson
           </p>
           <p className="mt-0.5 text-[13px] text-gray-600">
-            Founder · Engineer
+            {t('Founder · Engineer', 'Oprichter · Engineer')}
           </p>
         </div>
       </div>
@@ -134,7 +172,7 @@ function FounderCard() {
               </>
             }
           >
-            Delft, Netherlands
+            {t('Delft, Netherlands', 'Delft, Nederland')}
           </DetailRow>
           <DetailRow
             icon={
@@ -157,7 +195,7 @@ function FounderCard() {
               </>
             }
           >
-            InhollandSat-1 contributor
+            {t('InhollandSat-1 contributor', 'InhollandSat-1 contributor')}
           </DetailRow>
         </ul>
       </div>
@@ -189,6 +227,7 @@ function DetailRow({ icon, children }) {
  * Slogan callout — featured tagline
  * ──────────────────────────────────────────────────────────────── */
 function SloganCard() {
+  const { t } = useLang();
   return (
     <figure className="relative mt-6 overflow-hidden rounded-2xl border border-rule bg-canvas p-7 sm:p-9">
       {/* Soft brand glow */}
@@ -208,9 +247,9 @@ function SloganCard() {
         “
       </span>
       <blockquote className="relative -mt-3 text-[22px] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[26px]">
-        Built on a{' '}
+        {t('Built on a', 'Gebouwd op een')}{' '}
         <span className="bg-gradient-to-r from-brand-deep to-accent bg-clip-text text-transparent">
-          strong foundation
+          {t('strong foundation', 'sterke basis')}
         </span>
         .
       </blockquote>

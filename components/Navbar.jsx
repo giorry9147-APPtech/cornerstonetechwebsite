@@ -3,17 +3,20 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import BrandMark from './BrandMark';
-
-const links = [
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
-];
+import LanguageSwitcher from './LanguageSwitcher';
+import { useLang } from '@/lib/i18n';
 
 export default function Navbar() {
+  const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const links = [
+    { label: t('Services', 'Diensten'), href: '#services' },
+    { label: t('Projects', 'Projecten'), href: '#projects' },
+    { label: t('About', 'Over ons'), href: '#about' },
+    { label: t('Contact', 'Contact'), href: '#contact' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -33,10 +36,10 @@ export default function Navbar() {
           : 'border-b border-transparent bg-brand-soft/35'
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         <a href="#top" className="flex items-center gap-2.5">
           <BrandMark size={44} />
-          <span className="text-[13px] font-bold uppercase tracking-[0.18em] text-ink">
+          <span className="hidden text-[13px] font-bold uppercase tracking-[0.18em] text-ink sm:inline">
             <span className="text-brand-deep">CORNERSTONE</span>{' '}
             <span className="text-accent">TECH</span>
           </span>
@@ -59,29 +62,35 @@ export default function Navbar() {
           ))}
         </ul>
 
+        {/* Desktop right-side: language switcher + Get Started */}
         <div className="hidden items-center gap-3 md:flex">
+          <LanguageSwitcher />
           <a
             href="#contact"
             className="rounded-full bg-brand px-4 py-2 text-[13px] font-medium text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_10px_28px_-8px_rgba(30,64,175,0.55)]"
           >
-            Get Started
+            {t('Get Started', 'Aan de slag')}
           </a>
         </div>
 
-        <button
-          aria-label="Open menu"
-          className="md:hidden"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-            <path
-              d="M3 6h16M3 11h16M3 16h16"
-              stroke="#111"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-          </svg>
-        </button>
+        {/* Mobile right-side: language switcher + hamburger */}
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageSwitcher />
+          <button
+            aria-label={t('Open menu', 'Menu openen')}
+            onClick={() => setOpen((v) => !v)}
+            className="grid h-10 w-10 place-items-center rounded-full border border-rule bg-white/60 backdrop-blur-sm transition-colors hover:border-brand/30"
+          >
+            <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+              <path
+                d={open ? 'M5 5l12 12M17 5L5 17' : 'M3 6h16M3 11h16M3 16h16'}
+                stroke="#111"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -104,7 +113,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="inline-block rounded-full bg-brand px-4 py-2 text-[13px] font-medium text-white"
               >
-                Get Started
+                {t('Get Started', 'Aan de slag')}
               </a>
             </li>
           </ul>
@@ -113,4 +122,3 @@ export default function Navbar() {
     </motion.header>
   );
 }
-

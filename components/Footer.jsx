@@ -1,36 +1,39 @@
 'use client';
 
 import BrandMark from './BrandMark';
-
-const groups = [
-  {
-    title: 'Services',
-    links: [
-      { label: 'Web Development', href: '#services' },
-      { label: 'Automation', href: '#services' },
-      { label: 'API & Backend', href: '#services' },
-      { label: 'UI/UX Design', href: '#services' },
-    ],
-  },
-  {
-    title: 'Studio',
-    links: [
-      { label: 'About', href: '#about' },
-      { label: 'Projects', href: '#projects' },
-      { label: 'Contact', href: '#contact' },
-    ],
-  },
-  {
-    title: 'Connect',
-    links: [
-      { label: 'info@cornerstonetech.nl', href: 'mailto:info@cornerstonetech.nl' },
-      { label: 'LinkedIn', href: '#' },
-      { label: 'GitHub', href: '#' },
-    ],
-  },
-];
+import { useLang } from '@/lib/i18n';
 
 export default function Footer() {
+  const { t } = useLang();
+
+  const groups = [
+    {
+      title: t('Services', 'Diensten'),
+      links: [
+        { label: t('Web Development', 'Webontwikkeling'), href: '#services' },
+        { label: t('Automation', 'Automatisering'), href: '#services' },
+        { label: t('API & Backend', 'API & Backend'), href: '#services' },
+        { label: t('UI/UX Design', 'UI/UX Design'), href: '#services' },
+      ],
+    },
+    {
+      title: t('Studio', 'Studio'),
+      links: [
+        { label: t('About', 'Over ons'), href: '#about' },
+        { label: t('Projects', 'Projecten'), href: '#projects' },
+        { label: t('Contact', 'Contact'), href: '#contact' },
+      ],
+    },
+    {
+      title: t('Connect', 'Contact'),
+      links: [
+        { label: 'info@cornerstonetech.nl', href: 'mailto:info@cornerstonetech.nl' },
+        { label: 'LinkedIn', href: '#' },
+        { label: 'GitHub', href: '#' },
+      ],
+    },
+  ];
+
   return (
     <footer className="border-t border-rule bg-white">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
@@ -44,11 +47,14 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-gray-600">
-              Software, automations, and digital systems engineered to last.
+              {t(
+                'Software, automations, and digital systems engineered to last.',
+                'Software, automatiseringen en digitale systemen, gebouwd om te blijven.'
+              )}
             </p>
             <p className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-deep">
               <span className="inline-block h-1 w-1 rounded-full bg-accent" />
-              Built to last
+              {t('Built to last', 'Gebouwd om te blijven')}
             </p>
           </div>
 
@@ -76,16 +82,19 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-rule pt-6 text-[12.5px] text-gray-500 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Cornerstone Tech. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Cornerstone Tech.{' '}
+            {t('All rights reserved.', 'Alle rechten voorbehouden.')}
+          </p>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-ink">
-              Privacy
+              {t('Privacy', 'Privacy')}
             </a>
             <a href="#" className="hover:text-ink">
-              Terms
+              {t('Terms', 'Voorwaarden')}
             </a>
             <a href="#" className="hover:text-ink">
-              Security
+              {t('Security', 'Beveiliging')}
             </a>
           </div>
         </div>

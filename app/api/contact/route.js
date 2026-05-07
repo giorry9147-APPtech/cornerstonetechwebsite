@@ -25,7 +25,7 @@ export async function POST(request) {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 });
   }
 
-  const { name, email, kind, message, website } = body || {};
+  const { name, email, kind, kinds, message, website } = body || {};
 
   // Honeypot — bots fill all fields. Silently accept and drop.
   if (website && website.length > 0) {
@@ -52,14 +52,18 @@ export async function POST(request) {
     'mobile-app': 'mobile app',
     automation: 'automation',
   };
-  const projectKind = KIND_LABELS[kind] ? kind : 'web-app';
-  const projectLabel = KIND_LABELS[projectKind];
+
+  // Accept either an array (`kinds`) or a single value (`kind`) for backwards compat.
+  const requested = Array.isArray(kinds) && kinds.length > 0 ? kinds : kind ? [kind] : [];
+  const validKinds = requested.filter((k) => KIND_LABELS[k]);
+  const finalKinds = validKinds.length > 0 ? validKinds : ['web-app'];
+  const projectLabel = finalKinds.map((k) => KIND_LABELS[k]).join(' + ');
 
   // Always log on the server so submissions are never silently lost
   console.log('[Cornerstone Tech contact]', {
     name,
     email,
-    kind: projectKind,
+    kinds: finalKinds,
     messagePreview: message.slice(0, 240),
     receivedAt: new Date().toISOString(),
   });

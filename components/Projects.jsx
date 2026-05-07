@@ -3,6 +3,7 @@
 import Reveal from './Reveal';
 import SectionEyebrow from './SectionEyebrow';
 import SpotlightCard from './SpotlightCard';
+import { useLang } from '@/lib/i18n';
 
 /**
  * Selected work — 10 real projects shipped under Cornerstone Tech.
@@ -93,30 +94,34 @@ const projects = [
 ];
 
 export default function Projects() {
+  const { t } = useLang();
   return (
     <section id="projects" className="relative bg-canvas py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
-          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
             <div className="max-w-2xl">
-              <SectionEyebrow>Selected work</SectionEyebrow>
+              <div className="inline-flex">
+                <SectionEyebrow>{t('Selected work', 'Geselecteerd werk')}</SectionEyebrow>
+              </div>
               <h2 className="mt-3 text-[34px] font-semibold leading-[1.08] tracking-tightest text-ink sm:text-[44px]">
-                Ten projects.{' '}
+                {t('Nine projects.', 'Negen projecten.')}{' '}
                 <span className="bg-gradient-to-r from-brand-deep to-accent bg-clip-text text-transparent">
-                  Shipped, in production.
+                  {t('Shipped, in production.', 'Live en in productie.')}
                 </span>
               </h2>
               <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-gray-600">
-                A mix of full-stack platforms, automations, and targeted apps —
-                spanning HR systems for ministries, e-commerce, education, and
-                outreach engines.
+                {t(
+                  'A mix of full-stack platforms, automations, and targeted apps — spanning HR systems for ministries, e-commerce, education, and outreach engines.',
+                  'Een mix van full-stack platforms, automatiseringen en gerichte apps — van HR-systemen voor ministeries tot e-commerce, onderwijs en outreach-engines.'
+                )}
               </p>
             </div>
             <a
               href="#contact"
               className="text-[14px] font-medium text-ink/80 underline-offset-4 hover:underline"
             >
-              Discuss your project →
+              {t('Discuss your project →', 'Bespreek je project →')}
             </a>
           </div>
         </Reveal>

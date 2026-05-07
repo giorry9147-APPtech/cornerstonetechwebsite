@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLang } from '@/lib/i18n';
 
 /* --------------------------------------------------------------------------
  * VS Code Light+ inspired token colors.
@@ -410,6 +411,7 @@ function RenderedTokens({ typed, highlightBrand }) {
  * Spans the entire editor body during brand phase.
  * ========================================================================== */
 function BrandView() {
+  const { t } = useLang();
   return (
     <div className="flex h-full flex-col items-center justify-center px-4 text-center sm:px-10">
       {/* Eyebrow */}
@@ -419,7 +421,7 @@ function BrandView() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="text-[9px] font-semibold uppercase tracking-[0.32em] text-brand-deep sm:text-[11px] sm:tracking-[0.4em]"
       >
-        Built to last
+        {t('Built to last', 'Gebouwd om te blijven')}
       </motion.div>
 
       {/* Brand wordmark */}
@@ -449,11 +451,22 @@ function BrandView() {
         transition={{ duration: 0.9, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="mt-5 max-w-[28ch] text-[14px] font-medium leading-[1.45] text-ink sm:mt-7 sm:max-w-[34ch] sm:text-[19px] lg:text-[22px]"
       >
-        Building software that{' '}
-        <span className="bg-gradient-to-r from-brand-deep to-accent bg-clip-text text-transparent">
-          moves your business
-        </span>{' '}
-        forward.
+        {t(
+          <>
+            Building software that{' '}
+            <span className="bg-gradient-to-r from-brand-deep to-accent bg-clip-text text-transparent">
+              moves your business
+            </span>{' '}
+            forward.
+          </>,
+          <>
+            Software die{' '}
+            <span className="bg-gradient-to-r from-brand-deep to-accent bg-clip-text text-transparent">
+              jouw bedrijf vooruit
+            </span>{' '}
+            helpt.
+          </>
+        )}
       </motion.p>
 
       {/* CTAs */}
@@ -467,7 +480,7 @@ function BrandView() {
           href="#contact"
           className="group inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-[13px] font-medium text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_12px_32px_-10px_rgba(30,64,175,0.6)] sm:px-5 sm:py-3 sm:text-[14px]"
         >
-          Get Started
+          {t('Get Started', 'Aan de slag')}
           <svg
             width="14"
             height="14"
@@ -488,7 +501,7 @@ function BrandView() {
           href="#projects"
           className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2.5 text-[13px] font-medium text-ink transition-colors hover:border-brand/40 hover:text-brand-deep sm:px-5 sm:py-3 sm:text-[14px]"
         >
-          View Projects
+          {t('View Projects', 'Bekijk projecten')}
         </a>
       </motion.div>
     </div>

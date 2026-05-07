@@ -105,7 +105,7 @@ export default function CodeAnimation() {
         <WindowChrome />
 
         {/* Editor body — code layer + brand-overlay layer */}
-        <div className="relative min-h-[440px] sm:min-h-[540px] lg:min-h-[640px]">
+        <div className="relative min-h-[360px] sm:min-h-[520px] lg:min-h-[640px]">
           {/* Code layer (full editor: activity bar, explorer, code area) */}
           <motion.div
             className="flex min-h-full"
@@ -156,13 +156,13 @@ export default function CodeAnimation() {
  * ========================================================================== */
 function WindowChrome() {
   return (
-    <div className="flex items-center gap-2 border-b border-rule bg-panel/80 px-4 py-2.5 backdrop-blur">
-      <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-      <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-      <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-      <div className="ml-3 flex items-center gap-2 text-[11px] text-gray-500">
-        <span className="font-mono">cornerstone-tech</span>
-        <span className="opacity-40">/</span>
+    <div className="flex items-center gap-1.5 border-b border-rule bg-panel/80 px-3 py-2 backdrop-blur sm:gap-2 sm:px-4 sm:py-2.5">
+      <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57] sm:h-3 sm:w-3" />
+      <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E] sm:h-3 sm:w-3" />
+      <span className="h-2.5 w-2.5 rounded-full bg-[#28C840] sm:h-3 sm:w-3" />
+      <div className="ml-2 flex items-center gap-1.5 text-[10px] text-gray-500 sm:ml-3 sm:gap-2 sm:text-[11px]">
+        <span className="hidden font-mono min-[400px]:inline">cornerstone-tech</span>
+        <span className="hidden opacity-40 min-[400px]:inline">/</span>
         <span className="font-mono text-gray-700">company.js</span>
       </div>
     </div>
@@ -336,13 +336,13 @@ function FileRow({ label, active = false }) {
  * ========================================================================== */
 function EditorTabs() {
   return (
-    <div className="flex items-center gap-0 border-b border-rule bg-[#ECECEC] text-[12px]">
-      <div className="flex items-center gap-2 border-r border-rule bg-white px-4 py-2 text-ink">
+    <div className="flex items-center gap-0 border-b border-rule bg-[#ECECEC] text-[11px] sm:text-[12px]">
+      <div className="flex items-center gap-1.5 border-r border-rule bg-white px-3 py-1.5 text-ink sm:gap-2 sm:px-4 sm:py-2">
         <span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-gradient-to-br from-brand/80 to-accent/80" />
         <span className="font-mono">company.js</span>
-        <span className="ml-1 text-gray-400">×</span>
+        <span className="ml-0.5 text-gray-400 sm:ml-1">×</span>
       </div>
-      <div className="flex items-center gap-2 px-4 py-2 text-gray-500">
+      <div className="hidden items-center gap-2 px-4 py-2 text-gray-500 min-[480px]:flex">
         <span className="font-mono">utils.js</span>
       </div>
     </div>
@@ -354,18 +354,18 @@ function EditorTabs() {
  * ========================================================================== */
 function CodeView({ typed, phase, cursorVisible }) {
   return (
-    <div className="flex h-full font-mono text-[13.5px] leading-6 sm:text-[14px]">
+    <div className="flex h-full font-mono text-[11.5px] leading-5 sm:text-[14px] sm:leading-6">
       {/* Line gutter */}
-      <div className="select-none pl-3 pr-4 pt-4 text-right text-gray-400 sm:pl-5">
+      <div className="select-none pl-2 pr-3 pt-3 text-right text-gray-400 sm:pl-5 sm:pr-4 sm:pt-4">
         {Array.from({ length: TOTAL_LINES }).map((_, i) => (
-          <div key={i} className="leading-6">
+          <div key={i} className="leading-5 sm:leading-6">
             {i + 1}
           </div>
         ))}
       </div>
 
       {/* Code */}
-      <div className="relative flex-1 overflow-hidden whitespace-pre pr-4 pt-4">
+      <div className="relative flex-1 overflow-hidden whitespace-pre pr-3 pt-3 sm:pr-4 sm:pt-4">
         <RenderedTokens typed={typed} highlightBrand={phase === PHASE.HIGHLIGHT} />
         {cursorVisible && (
           <span
@@ -411,13 +411,13 @@ function RenderedTokens({ typed, highlightBrand }) {
  * ========================================================================== */
 function BrandView() {
   return (
-    <div className="flex h-full flex-col items-center justify-center px-6 text-center sm:px-10">
+    <div className="flex h-full flex-col items-center justify-center px-4 text-center sm:px-10">
       {/* Eyebrow */}
       <motion.div
         initial={{ opacity: 0, y: -6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="text-[10px] font-semibold uppercase tracking-[0.4em] text-brand-deep sm:text-[11px]"
+        className="text-[9px] font-semibold uppercase tracking-[0.32em] text-brand-deep sm:text-[11px] sm:tracking-[0.4em]"
       >
         Built to last
       </motion.div>
@@ -427,7 +427,7 @@ function BrandView() {
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-4 text-[34px] font-bold uppercase leading-[1.02] tracking-[0.06em] sm:text-[56px] lg:text-[78px] xl:text-[88px]"
+        className="mt-3 text-[22px] font-bold uppercase leading-[1.02] tracking-[0.02em] sm:mt-4 sm:text-[40px] sm:tracking-[0.06em] md:text-[56px] lg:text-[72px] xl:text-[84px]"
       >
         <span className="bg-gradient-to-r from-brand-deep via-brand to-accent bg-clip-text text-transparent">
           CORNERSTONE TECH
@@ -439,7 +439,7 @@ function BrandView() {
         initial={{ scaleX: 0, opacity: 0 }}
         animate={{ scaleX: 1, opacity: 1 }}
         transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-7 h-px w-32 origin-center bg-gradient-to-r from-transparent via-brand to-accent"
+        className="mt-5 h-px w-24 origin-center bg-gradient-to-r from-transparent via-brand to-accent sm:mt-7 sm:w-32"
       />
 
       {/* Headline reveal */}
@@ -447,7 +447,7 @@ function BrandView() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-7 max-w-[34ch] text-[16px] font-medium leading-[1.45] text-ink sm:text-[19px] lg:text-[22px]"
+        className="mt-5 max-w-[28ch] text-[14px] font-medium leading-[1.45] text-ink sm:mt-7 sm:max-w-[34ch] sm:text-[19px] lg:text-[22px]"
       >
         Building software that{' '}
         <span className="bg-gradient-to-r from-brand-deep to-accent bg-clip-text text-transparent">
@@ -461,11 +461,11 @@ function BrandView() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 1.0, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-9 flex flex-wrap items-center justify-center gap-3"
+        className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-9 sm:gap-3"
       >
         <a
           href="#contact"
-          className="group inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-[14px] font-medium text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-deep"
+          className="group inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-[13px] font-medium text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_12px_32px_-10px_rgba(30,64,175,0.6)] sm:px-5 sm:py-3 sm:text-[14px]"
         >
           Get Started
           <svg
@@ -486,7 +486,7 @@ function BrandView() {
         </a>
         <a
           href="#projects"
-          className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-5 py-3 text-[14px] font-medium text-ink transition-colors hover:border-brand/40 hover:text-brand-deep"
+          className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2.5 text-[13px] font-medium text-ink transition-colors hover:border-brand/40 hover:text-brand-deep sm:px-5 sm:py-3 sm:text-[14px]"
         >
           View Projects
         </a>
@@ -500,25 +500,25 @@ function BrandView() {
  * ========================================================================== */
 function StatusBar({ line, col, phase }) {
   return (
-    <div className="flex items-center justify-between border-t border-rule bg-[#F3F3F3] px-3 py-1.5 text-[11px] text-gray-600">
-      <div className="flex items-center gap-3">
+    <div className="flex items-center justify-between border-t border-rule bg-[#F3F3F3] px-2 py-1.5 text-[10px] text-gray-600 sm:px-3 sm:text-[11px]">
+      <div className="flex items-center gap-2 sm:gap-3">
         <span className="flex items-center gap-1">
           <svg viewBox="0 0 12 12" className="h-3 w-3" fill="currentColor">
             <path d="M6 1l5 9H1l5-9z" />
           </svg>
           main
         </span>
-        <span className="opacity-50">·</span>
-        <span>0 problems</span>
+        <span className="hidden opacity-50 sm:inline">·</span>
+        <span className="hidden sm:inline">0 problems</span>
       </div>
-      <div className="flex items-center gap-3 font-mono">
+      <div className="flex items-center gap-2 font-mono sm:gap-3">
         <span>
           Ln {line}, Col {col}
         </span>
-        <span className="opacity-50">·</span>
-        <span>UTF-8</span>
-        <span className="opacity-50">·</span>
-        <span>JavaScript</span>
+        <span className="hidden opacity-50 sm:inline">·</span>
+        <span className="hidden sm:inline">UTF-8</span>
+        <span className="hidden opacity-50 sm:inline">·</span>
+        <span className="hidden sm:inline">JavaScript</span>
         <span
           className={`ml-1 inline-block h-1.5 w-1.5 rounded-full transition-colors ${
             phase === PHASE.TYPING ? 'bg-accent' : 'bg-brand'

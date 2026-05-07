@@ -11,6 +11,10 @@
   --color-accent: #16a34a;  /* TECH green */
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   background: var(--color-bg);

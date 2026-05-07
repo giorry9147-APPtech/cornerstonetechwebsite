@@ -1,5 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import Stats from '@/components/Stats';
+import BuildWithUs from '@/components/BuildWithUs';
 import Services from '@/components/Services';
 import Projects from '@/components/Projects';
 import About from '@/components/About';
@@ -11,6 +13,8 @@ export default function HomePage() {
     <main className="min-h-screen bg-white text-ink">
       <Navbar />
       <Hero />
+      <Stats />
+      <BuildWithUs />
       <Services />
       <Projects />
       <About />

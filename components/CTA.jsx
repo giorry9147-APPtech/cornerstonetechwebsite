@@ -1,6 +1,7 @@
 'use client';
 
 import Reveal from './Reveal';
+import SectionEyebrow from './SectionEyebrow';
 
 export default function CTA() {
   return (
@@ -20,9 +21,7 @@ export default function CTA() {
 
             <div className="relative grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-8">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-deep">
-                  Let's build
-                </p>
+                <SectionEyebrow color="accent">Let's build</SectionEyebrow>
                 <h2 className="mt-3 text-[36px] font-semibold leading-[1.05] tracking-tightest text-ink sm:text-[52px]">
                   Ready to build something{' '}
                   <span className="bg-gradient-to-r from-brand-deep via-brand to-accent bg-clip-text text-transparent">
@@ -37,8 +36,8 @@ export default function CTA() {
 
               <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
                 <a
-                  href="mailto:hello@cornerstone.tech"
-                  className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[14px] font-medium text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-deep"
+                  href="mailto:info@cornerstonetech.nl"
+                  className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[14px] font-medium text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_14px_36px_-12px_rgba(30,64,175,0.55)]"
                 >
                   Contact Us
                   <svg

@@ -35,7 +35,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
         <a href="#top" className="flex items-center gap-2.5">
-          <BrandMark size={32} />
+          <BrandMark size={44} />
           <span className="text-[13px] font-bold uppercase tracking-[0.18em] text-ink">
             <span className="text-brand-deep">CORNERSTONE</span>{' '}
             <span className="text-accent">TECH</span>
@@ -44,13 +44,17 @@ export default function Navbar() {
 
         <ul className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
-            <li key={l.href}>
+            <li key={l.href} className="group relative">
               <a
                 href={l.href}
-                className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-gray-600 transition-colors hover:text-ink"
+                className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-gray-600 transition-colors group-hover:text-ink"
               >
                 {l.label}
               </a>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -bottom-1.5 left-0 h-[1.5px] w-0 bg-gradient-to-r from-brand to-accent transition-[width] duration-300 group-hover:w-full"
+              />
             </li>
           ))}
         </ul>
@@ -58,7 +62,7 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <a
             href="#contact"
-            className="rounded-full bg-brand px-4 py-2 text-[13px] font-medium text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-deep"
+            className="rounded-full bg-brand px-4 py-2 text-[13px] font-medium text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_10px_28px_-8px_rgba(30,64,175,0.55)]"
           >
             Get Started
           </a>

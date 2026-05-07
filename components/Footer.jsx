@@ -23,7 +23,7 @@ const groups = [
   {
     title: 'Connect',
     links: [
-      { label: 'hello@cornerstone.tech', href: 'mailto:hello@cornerstone.tech' },
+      { label: 'info@cornerstonetech.nl', href: 'mailto:info@cornerstonetech.nl' },
       { label: 'LinkedIn', href: '#' },
       { label: 'GitHub', href: '#' },
     ],
@@ -37,7 +37,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-2.5">
-              <BrandMark size={32} />
+              <BrandMark size={48} />
               <span className="text-[13px] font-bold uppercase tracking-[0.18em] text-ink">
                 <span className="text-brand-deep">CORNERSTONE</span>{' '}
                 <span className="text-accent">TECH</span>

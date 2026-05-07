@@ -48,11 +48,21 @@ module.exports = {
       },
       animation: {
         blink: 'blink 1.1s steps(1) infinite',
+        'soft-ping': 'softPing 2.6s cubic-bezier(0, 0, 0.2, 1) infinite',
+        'gradient-shift': 'gradientShift 8s ease-in-out infinite',
       },
       keyframes: {
         blink: {
           '0%, 50%': { opacity: '1' },
           '50.01%, 100%': { opacity: '0' },
+        },
+        softPing: {
+          '0%': { transform: 'scale(1)', opacity: '0.5' },
+          '75%, 100%': { transform: 'scale(2.4)', opacity: '0' },
+        },
+        gradientShift: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
         },
       },
     },
